@@ -17,8 +17,6 @@ export const en = {
 	SETTINGS_BASE_FOLDER_NAME: "Base Folder",
 	SETTINGS_BASE_FOLDER_DESC: "The folder in your vault where the plugin files will be hosted. By default it is created at the root as 'StoryScore'.",
 	SETTINGS_BASE_FOLDER_PLACEHOLDER: "e.g., StoryScore",
-	SETTINGS_COMPACT_MODE: "Compact Mode",
-	SETTINGS_COMPACT_MODE_DESC: "Hides the musical staff and reduces the size of the logo and title, left-aligning them in the Manager view.",
 
 	// Settings Tabs & Help
 	SETTINGS_TAB_NEWS: "News",
@@ -82,11 +80,12 @@ export const en = {
 	// Manager View
 	MANAGER_TITLE: "StoryScore",
 	MANAGER_ALL_TRACKS: "All tracks",
-	MANAGER_ADD_SOUNDTRACK: "➕ Add Soundtrack",
-	MANAGER_REFRESH_ALL: "🔄 Refresh All",
-	MANAGER_ADD_TRACK: "➕ Add Track",
-	MANAGER_ADD_LEITMOTIF: "➕ Add Leitmotif",
+	MANAGER_ADD_SOUNDTRACK: "Add soundtrack",
+	MANAGER_REFRESH: "Refresh",
+	MANAGER_ADD_TRACK: "Add track",
+	MANAGER_ADD_LEITMOTIF: "Add leitmotif",
 	MANAGER_EMPTY_FILTER: "It seems there are no tracks in this filter!",
+	PLAYER_NOTHING_PLAYING: "Nothing playing",
 	
 	// Track Card
 	CARD_NO_ALBUM: "No album",

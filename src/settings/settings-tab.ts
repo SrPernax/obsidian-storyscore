@@ -8,7 +8,7 @@ import PernaxLogo from '../../assets/plugin/pernax-logo.svg';
 
 export class StoryScoreSettingTab extends PluginSettingTab {
 	plugin: StoryScorePlugin;
-	activeTab: 'news' | 'folders' | 'help' | 'design' = 'news';
+	activeTab: 'news' | 'folders' | 'help' = 'news';
 
 	constructor(app: App, plugin: StoryScorePlugin) {
 		super(app, plugin);
@@ -37,7 +37,6 @@ export class StoryScoreSettingTab extends PluginSettingTab {
 		
 		this.createSidebarButton(sidebar, 'star', t('SETTINGS_TAB_NEWS'), 'news');
 		this.createSidebarButton(sidebar, 'folder', t('SETTINGS_TAB_FOLDERS'), 'folders');
-		this.createSidebarButton(sidebar, 'brush', t('SETTINGS_TAB_DESIGN'), 'design');
 		this.createSidebarButton(sidebar, 'help-circle', t('SETTINGS_TAB_HELP'), 'help');
 		
 		const footer = sidebar.createDiv({ cls: 'storyscore-settings-footer' });
@@ -55,14 +54,12 @@ export class StoryScoreSettingTab extends PluginSettingTab {
 			this.renderNewsTab(content);
 		} else if (this.activeTab === 'folders') {
 			this.renderFoldersTab(content);
-		} else if (this.activeTab === 'design') {
-			this.renderDesignTab(content);
 		} else if (this.activeTab === 'help') {
 			this.renderHelpTab(content);
 		}
 	}
 	
-	createSidebarButton(container: HTMLElement, iconId: string, label: string, tabId: 'news' | 'folders' | 'help' | 'design') {
+	createSidebarButton(container: HTMLElement, iconId: string, label: string, tabId: 'news' | 'folders' | 'help') {
 		const btn = container.createEl('button', { cls: 'storyscore-settings-tab-btn' });
 		if (this.activeTab === tabId) {
 			btn.addClass('is-active');
@@ -122,19 +119,6 @@ export class StoryScoreSettingTab extends PluginSettingTab {
 		launchList.createEl('li', { text: t('SETTINGS_NEWS_OLD_1_0_0_4') });
 		launchList.createEl('li', { text: t('SETTINGS_NEWS_OLD_1_0_0_5') });
 		launchList.createEl('li', { text: t('SETTINGS_NEWS_OLD_1_0_0_6') });
-	}
-
-	renderDesignTab(container: HTMLElement) {
-		new Setting(container)
-			.setName(t('SETTINGS_COMPACT_MODE'))
-			.setDesc(t('SETTINGS_COMPACT_MODE_DESC'))
-			.addToggle(toggle => toggle
-				.setValue(this.plugin.settings.compactMode)
-				.onChange(async (value) => {
-					this.plugin.settings.compactMode = value;
-					await this.plugin.saveSettings();
-				})
-			);
 	}
 
 	renderHelpTab(container: HTMLElement) {
