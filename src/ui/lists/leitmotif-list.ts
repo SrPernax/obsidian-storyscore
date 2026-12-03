@@ -2,8 +2,8 @@ import { App } from 'obsidian';
 import type StoryScorePlugin from '../../main';
 import { getLeitmotifs } from '../../core/repository/leitmotif-queries';
 import { renderLeitmotifCard } from '../cards/leitmotif-card';
-import { appendSectionActions, createSectionSearch, setupSectionSearch } from '../components/section-toolbar';
-import type { CardAudioContext, SectionSearchCard } from '../../interfaces';
+import { appendSectionActions } from '../components/section-toolbar';
+import type { CardAudioContext } from '../../interfaces';
 import { NewLeitmotifModal } from '../modals/creators/add-leitmotif';
 import { t } from '../../localization';
 
@@ -21,7 +21,6 @@ export function renderLeitmotifList(
 	const listContainer = container.createDiv({ cls: 'storyscore-track-list-container' });
 
 	const toolbar = listContainer.createDiv({ cls: 'storyscore-list-toolbar' });
-	const searchInput = createSectionSearch(toolbar);
 
 	appendSectionActions(toolbar, {
 		addLabel: t('MANAGER_ADD_LEITMOTIF'),
@@ -29,27 +28,13 @@ export function renderLeitmotifList(
 		onRefresh,
 	});
 
-	const cardsContainer = listContainer.createDiv({ cls: 'storyscore-cards-container' });
-	const emptyEl = listContainer.createEl('p', { text: t('MANAGER_EMPTY_FILTER'), cls: 'storyscore-empty-filter' });
-	const searchCards: SectionSearchCard[] = [];
+	if (lmList.length === 0) {
+		listContainer.createEl('p', { text: t('MANAGER_EMPTY_FILTER'), cls: 'storyscore-empty-filter' });
+		return;
+	}
 
 	lmList.forEach(lm => {
-		const cardWrapper = cardsContainer.createDiv();
+		const cardWrapper = listContainer.createDiv();
 		renderLeitmotifCard(cardWrapper, lm, app, plugin, audioContext);
-
-		searchCards.push({
-			el: cardWrapper,
-			searchText: [
-				lm.title,
-				lm.description,
-				lm.entityType,
-				lm.customEntityType,
-				lm.motifType,
-				lm.musicalAnnotations,
-				lm.entityNote,
-			].filter(Boolean).join(' '),
-		});
 	});
-
-	setupSectionSearch(searchInput, searchCards, emptyEl, t('MANAGER_EMPTY_FILTER'));
 }

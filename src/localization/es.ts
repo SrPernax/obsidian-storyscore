@@ -64,8 +64,6 @@ export const es = {
 	MANAGER_ADD_TRACK: "Añadir track",
 	MANAGER_ADD_LEITMOTIF: "Añadir leitmotif",
 	MANAGER_EMPTY_FILTER: "¡Parece que no hay pistas en este filtro!",
-	MANAGER_SEARCH: "Buscar...",
-	MANAGER_NO_RESULTS: "No hay resultados para tu búsqueda.",
 	MANAGER_SHOW_TRACKS: "Ver tracks del soundtrack",
 	OST_INFO_TRACK_COUNT: "{0} canciones",
 	OST_INFO_TOTAL_DURATION: "duración total {0}",

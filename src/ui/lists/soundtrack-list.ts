@@ -2,8 +2,7 @@ import { App } from 'obsidian';
 import type StoryScorePlugin from '../../main';
 import { getSoundtracks } from '../../core/repository/soundtrack-queries';
 import { renderSoundtrackCard } from '../cards/soundtrack-card';
-import { appendSectionActions, createSectionSearch, setupSectionSearch } from '../components/section-toolbar';
-import type { SectionSearchCard } from '../../interfaces';
+import { appendSectionActions } from '../components/section-toolbar';
 import { NewSoundtrackModal } from '../modals/creators/add-soundtrack';
 import { t } from '../../localization';
 
@@ -20,7 +19,6 @@ export function renderSoundtrackList(
 	const listContainer = container.createDiv({ cls: 'storyscore-track-list-container' });
 
 	const toolbar = listContainer.createDiv({ cls: 'storyscore-list-toolbar' });
-	const searchInput = createSectionSearch(toolbar);
 
 	appendSectionActions(toolbar, {
 		addLabel: t('MANAGER_ADD_SOUNDTRACK'),
@@ -28,19 +26,13 @@ export function renderSoundtrackList(
 		onRefresh,
 	});
 
-	const cardsContainer = listContainer.createDiv({ cls: 'storyscore-cards-container' });
-	const emptyEl = listContainer.createEl('p', { text: t('MANAGER_EMPTY_FILTER'), cls: 'storyscore-empty-filter' });
-	const searchCards: SectionSearchCard[] = [];
+	if (ostList.length === 0) {
+		listContainer.createEl('p', { text: t('MANAGER_EMPTY_FILTER'), cls: 'storyscore-empty-filter' });
+		return;
+	}
 
 	ostList.forEach(ost => {
-		const cardWrapper = cardsContainer.createDiv();
+		const cardWrapper = listContainer.createDiv();
 		renderSoundtrackCard(cardWrapper, ost, app, plugin);
-
-		searchCards.push({
-			el: cardWrapper,
-			searchText: [ost.title, ost.description].filter(Boolean).join(' '),
-		});
 	});
-
-	setupSectionSearch(searchInput, searchCards, emptyEl, t('MANAGER_EMPTY_FILTER'));
 }

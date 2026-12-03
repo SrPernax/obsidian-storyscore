@@ -3,11 +3,10 @@ import type StoryScorePlugin from '../../main';
 import { getSoundtracks } from '../../core/repository/soundtrack-queries';
 import { getAllTracks } from '../../core/repository/track-queries';
 import { renderTrackCard } from '../cards/track-card';
-import { appendSectionActions, createSectionSearch, setupSectionSearch } from '../components/section-toolbar';
-import type { CardAudioContext, SectionSearchCard } from '../../interfaces';
+import { appendSectionActions } from '../components/section-toolbar';
+import type { CardAudioContext } from '../../interfaces';
 import { NewTrackModal } from '../modals/creators/add-track';
 import { t } from '../../localization';
-import { stripWikiLink } from '../../core/parsing/wiki-link';
 
 export function renderTrackList(
 	container: HTMLElement,
@@ -26,7 +25,6 @@ export function renderTrackList(
 	const trackListContainer = container.createDiv({ cls: 'storyscore-track-list-container' });
 
 	const toolbar = trackListContainer.createDiv({ cls: 'storyscore-list-toolbar' });
-	const searchInput = createSectionSearch(toolbar);
 
 	const projectSelect = toolbar.createEl('select', { cls: 'dropdown storyscore-project-select' });
 	projectSelect.createEl('option', { text: t('MANAGER_ALL_TRACKS'), value: 'all' });
@@ -53,28 +51,14 @@ export function renderTrackList(
 		filteredTracks = trackList.filter(track => track.albumId === currentAlbumFilter);
 	}
 
-	const cardsContainer = trackListContainer.createDiv({ cls: 'storyscore-cards-container' });
-	const emptyEl = trackListContainer.createEl('p', { text: t('MANAGER_EMPTY_FILTER'), cls: 'storyscore-empty-filter' });
-	const searchCards: SectionSearchCard[] = [];
+	if (filteredTracks.length === 0) {
+		trackListContainer.createEl('p', { text: t('MANAGER_EMPTY_FILTER'), cls: 'storyscore-empty-filter' });
+		return;
+	}
 
 	filteredTracks.forEach(track => {
-		const cardWrapper = cardsContainer.createDiv();
+		const cardWrapper = trackListContainer.createDiv();
 		const ost = ostList.find(o => o.id === track.albumId);
 		renderTrackCard(cardWrapper, track, ost, app, plugin, audioContext);
-
-		searchCards.push({
-			el: cardWrapper,
-			searchText: [
-				track.title,
-				track.description,
-				track.type,
-				track.status,
-				track.diegesis,
-				ost?.title,
-				...(track.leitmotifs ?? []).map(stripWikiLink),
-			].filter(Boolean).join(' '),
-		});
 	});
-
-	setupSectionSearch(searchInput, searchCards, emptyEl, t('MANAGER_EMPTY_FILTER'));
 }
