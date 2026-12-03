@@ -1,20 +1,24 @@
-import { App, Modal } from 'obsidian';
+import { App, Modal, setIcon } from 'obsidian';
 import NsLogo from '../../../../assets/plugin/ns-logo.svg';
 import { TrackResult } from '../../../core/models/track-result';
 import { SoundtrackResult } from '../../../core/models/soundtrack-result';
 import StoryScorePlugin from '../../../main';
 import { t } from '../../../localization';
 import { stripWikiLink } from '../../../core/parsing/wiki-link';
-import { TRACK_STATUSES, TRACK_TYPES } from '../../../core/constants/taxonomy';
+import { DIEGESIS_TYPES, TRACK_STATUSES, TRACK_TYPES } from '../../../core/constants/taxonomy';
 import { getLeitmotifById } from '../../../core/repository/leitmotif-queries';
 import { LeitmotifTagButton } from '../../components/leitmotif-tag';
 import { NewTrackModal } from '../creators/add-track';
 import { InformationControl } from '../../components/information-control';
+import { SoundtrackInfoModal } from './soundtrack-info';
+import type { PlayerState } from '../../player/audio-player';
 
 export class TrackInfoModal extends Modal {
 	track: TrackResult;
 	ost: SoundtrackResult | undefined;
 	plugin: StoryScorePlugin;
+
+	private disposePlayer: (() => void) | null = null;
 
 	constructor(app: App, track: TrackResult, ost: SoundtrackResult | undefined, plugin: StoryScorePlugin) {
 		super(app);
@@ -28,91 +32,118 @@ export class TrackInfoModal extends Modal {
 		contentEl.empty();
 		this.modalEl.addClass("storyscore-track-info-modal");
 
-		contentEl.createEl("h2", { text: t('INFO_MODAL_TITLE'), cls: "story-info-header" });
+		contentEl.createEl("h2", { text: t('INFO_MODAL_TITLE'), cls: "storyscore-info-header" });
+		contentEl.createEl("hr", { cls: "storyscore-info-separator" });
 
-		contentEl.createEl("hr", { cls: "storyinfo-separator" });
-
-		const topSection = contentEl.createDiv({ cls: "story-info-top-section" });
-
-		const coverBox = topSection.createDiv({ cls: "story-info-cover-box" });
-		const cover = coverBox.createDiv({ cls: "story-info-cover" });
-
-		let hasCover = false;
+		let coverUrl: string | undefined;
 		if (this.ost && this.ost.cover) {
 			const coverPath = stripWikiLink(this.ost.cover);
 			const imageFile = this.app.metadataCache.getFirstLinkpathDest(coverPath, "");
 			if (imageFile) {
-				const imageUrl = this.app.vault.getResourcePath(imageFile);
-				cover.style.backgroundImage = `url("${imageUrl}")`;
-				cover.addClass("story-info-cover-transparent");
-				hasCover = true;
+				coverUrl = this.app.vault.getResourcePath(imageFile);
 			}
 		}
 
-		if (!hasCover) {
-			cover.style.backgroundImage = `url('data:image/svg+xml;base64,${NsLogo}')`;
-			cover.addClass("story-info-cover-default");
-		}
-		coverBox.createDiv({ text: this.track.id, attr: { style: "font-size: 13px; font-family: monospace; color: var(--text-muted); text-align: center; margin-top: 5px;" } });
-
-		const detailsBox = topSection.createDiv({ cls: "story-info-details" });
-
-		const titleRow = detailsBox.createDiv({ cls: "story-info-row" });
-		titleRow.createSpan({ text: t('INFO_NAME') + ":", cls: "story-info-label" });
-		titleRow.createSpan({ text: this.track.title, cls: "story-info-value" });
-
-		const ostRow = detailsBox.createDiv({ cls: "story-info-row" });
-		ostRow.createSpan({ text: t('INFO_SOUNDTRACK') + ":", cls: "story-info-label" });
-		ostRow.createSpan({ text: this.ost ? this.ost.title : t('CARD_NO_ALBUM'), cls: "story-info-value" });
-
-		const descRow = detailsBox.createDiv({ cls: "story-info-row" });
-		descRow.createSpan({ text: t('INFO_DESC') + ":", cls: "story-info-label" });
-		descRow.createSpan({ text: this.track.description || "-", cls: "story-info-value storyinfo-desc-value" });
-
-		const audioElement = contentEl.createEl("audio", { cls: "story-info-audio storyscore-track-audio storyinfo-audio" });
-		audioElement.setAttribute("controls", "true");
-		audioElement.style.width = "100%";
-		audioElement.style.marginTop = "5px";
-
+		let audioUrl: string | undefined;
 		if (this.track.audio) {
 			const audioPath = stripWikiLink(this.track.audio);
-
 			const audioFile = this.app.metadataCache.getFirstLinkpathDest(audioPath, "");
 			if (audioFile) {
-				audioElement.src = this.app.vault.getResourcePath(audioFile);
+				audioUrl = this.app.vault.getResourcePath(audioFile);
 			}
 		}
 
-		contentEl.createEl("hr", { cls: "storyinfo-separator" });
+		const topSection = contentEl.createDiv({ cls: "storyscore-info-top-section" });
 
-		const bottomSection = contentEl.createDiv({ cls: "story-info-bottom-section" });
+		// Left: album cover, id and actions
+		const coverBox = topSection.createDiv({ cls: "storyscore-info-cover-box" });
+		const cover = coverBox.createDiv({ cls: "storyscore-info-cover" });
 
-		const leftPanel = bottomSection.createDiv({ cls: "story-info-left-panel" });
+		if (coverUrl) {
+			cover.style.backgroundImage = `url("${coverUrl}")`;
+			cover.addClass("storyscore-info-cover-transparent");
+		} else {
+			cover.style.backgroundImage = `url('data:image/svg+xml;base64,${NsLogo}')`;
+			cover.addClass("storyscore-info-cover-default");
+		}
 
-		const typeObj = TRACK_TYPES.find(t => t.id === this.track.type);
-		let typeStr = this.track.type;
-		if (typeObj) typeStr = t(typeObj.labelKey as Parameters<typeof t>[0]);
+		coverBox.createDiv({ text: this.track.id, cls: "storyscore-info-id" });
 
-		const statusObj = TRACK_STATUSES.find(s => s.id === this.track.status);
-		let statusStr = this.track.status;
-		if (statusObj) statusStr = t(statusObj.labelKey as Parameters<typeof t>[0]);
+		const actions = coverBox.createDiv({ cls: "storyscore-info-actions" });
 
-		let diegesisStr = this.track.diegesis;
-		if (diegesisStr === "diegetic" || diegesisStr === "in") diegesisStr = "Diegético";
-		if (diegesisStr === "non-diegetic" || diegesisStr === "out") diegesisStr = "Extradiegético";
-		if (diegesisStr === "n/a" || diegesisStr === "mixed") diegesisStr = "N/A";
+		const playBtn = actions.createEl("button", { cls: "storyscore-card-play-btn", attr: { 'aria-label': 'Play' } });
+		setIcon(playBtn, "play");
+
+		if (audioUrl) {
+			const src = audioUrl;
+			this.disposePlayer = this.plugin.player.subscribe((state: PlayerState) => {
+				const playing = state.nowPlaying?.src === src && state.playing;
+				setIcon(playBtn, playing ? "pause" : "play");
+			});
+
+			playBtn.onclick = () => {
+				this.plugin.player.toggle({
+					src,
+					title: this.track.title,
+					subtitle: this.ost?.title,
+					coverUrl,
+					path: this.track.path,
+				});
+			};
+		} else {
+			playBtn.disabled = true;
+			playBtn.addClass("is-disabled");
+		}
+
+		if (this.ost) {
+			const ost = this.ost;
+			const btnOst = actions.createEl("button", { text: t('INFO_VIEW_SOUNDTRACK'), cls: "storyscore-info-action-btn" });
+			btnOst.onclick = () => {
+				this.close();
+				new SoundtrackInfoModal(this.app, ost, this.plugin).open();
+			};
+		}
+
+		// Right: name, soundtrack and description
+		const detailsBox = topSection.createDiv({ cls: "storyscore-info-details" });
+
+		const addRow = (label: string, value: string, valueCls = "storyscore-info-value") => {
+			const row = detailsBox.createDiv({ cls: "storyscore-info-row" });
+			row.createSpan({ text: label, cls: "storyscore-info-label" });
+			row.createSpan({ text: value, cls: valueCls });
+		};
+
+		addRow(t('INFO_NAME'), this.track.title);
+		addRow(t('INFO_SOUNDTRACK'), this.ost ? this.ost.title : t('CARD_NO_ALBUM'));
+		addRow(t('INFO_DESC'), this.track.description || "-", "storyscore-info-value storyscore-info-desc-value");
+
+		contentEl.createEl("hr", { cls: "storyscore-info-separator" });
+
+		// Bottom: data on the left, lyrics on the right
+		const bottomSection = contentEl.createDiv({ cls: "storyscore-info-bottom-section" });
+
+		const leftPanel = bottomSection.createDiv({ cls: "storyscore-info-left-panel" });
+
+		const typeObj = TRACK_TYPES.find(type => type.id === this.track.type);
+		const typeStr = typeObj ? t(typeObj.labelKey as Parameters<typeof t>[0]) : (this.track.type || "-");
+
+		const statusObj = TRACK_STATUSES.find(status => status.id === this.track.status);
+		const statusStr = statusObj ? t(statusObj.labelKey as Parameters<typeof t>[0]) : (this.track.status || "-");
+
+		const diegesisObj = DIEGESIS_TYPES.find(diegesis => diegesis.id === this.track.diegesis);
+		const diegesisStr = diegesisObj ? t(diegesisObj.labelKey as Parameters<typeof t>[0]) : (this.track.diegesis || "-");
 
 		leftPanel.createEl("strong", { text: t('INFO_TYPE') });
-		leftPanel.createDiv({ text: typeStr || "-", cls: "story-info-panel-value" });
+		leftPanel.createDiv({ text: typeStr, cls: "storyscore-info-panel-value" });
 
 		leftPanel.createEl("strong", { text: t('INFO_STATUS') });
-		leftPanel.createDiv({ text: statusStr || "-", cls: "story-info-panel-value" });
+		leftPanel.createDiv({ text: statusStr, cls: "storyscore-info-panel-value" });
 
 		leftPanel.createEl("strong", { text: t('INFO_DIEGESIS') });
-		leftPanel.createDiv({ text: diegesisStr || "-", cls: "story-info-panel-value" });
+		leftPanel.createDiv({ text: diegesisStr, cls: "storyscore-info-panel-value" });
 
 		leftPanel.createEl("strong", { text: t('INFO_LEITMOTIFS') });
-		const lmsBox = leftPanel.createDiv({ cls: "story-info-panel-value", attr: { style: "display: flex; flex-wrap: wrap; gap: 5px;" } });
+		const lmsBox = leftPanel.createDiv({ cls: "storyscore-info-panel-value", attr: { style: "display: flex; flex-wrap: wrap; gap: 5px;" } });
 
 		if (this.track.leitmotifs && this.track.leitmotifs.length > 0) {
 			const baseFolder = this.plugin.settings.baseFolder || 'StoryScore';
@@ -132,15 +163,11 @@ export class TrackInfoModal extends Modal {
 			lmsBox.setText("-");
 		}
 
-		if (this.track.lyrics) {
-			const rightPanel = bottomSection.createDiv({ cls: "story-info-right-panel" });
-			rightPanel.createEl("strong", { text: t('INFO_LYRICS') });
-			rightPanel.createDiv({ text: this.track.lyrics, cls: "story-info-lyrics-value" });
-		} else {
-			leftPanel.style.width = "100%";
-		}
+		const rightPanel = bottomSection.createDiv({ cls: "storyscore-info-right-panel" });
+		rightPanel.createEl("strong", { text: t('INFO_LYRICS') });
+		rightPanel.createDiv({ text: this.track.lyrics || "-", cls: "storyscore-info-lyrics-value" });
 
-		contentEl.createEl("hr", { cls: "storyinfo-separator" });
+		contentEl.createEl("hr", { cls: "storyscore-info-separator" });
 
 		new InformationControl({
 			app: this.app,
@@ -155,6 +182,9 @@ export class TrackInfoModal extends Modal {
 	}
 
 	onClose() {
+		this.disposePlayer?.();
+		this.disposePlayer = null;
+
 		const { contentEl } = this;
 		contentEl.empty();
 	}

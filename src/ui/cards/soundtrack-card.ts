@@ -5,6 +5,7 @@ import NsLogo from '../../../assets/plugin/ns-logo.svg';
 import { SoundtrackInfoModal } from '../../ui/modals/info/soundtrack-info';
 import type StoryScorePlugin from '../../main';
 import { stripWikiLink, parseWikiLink } from '../../core/parsing/wiki-link';
+import { t } from '../../localization';
 
 export function renderSoundtrackCard(container: HTMLElement, ost: SoundtrackResult, app: App, plugin: StoryScorePlugin) {
 	container.empty();
@@ -57,9 +58,15 @@ export function renderSoundtrackCard(container: HTMLElement, ost: SoundtrackResu
 		});
 	}
 
-	const rightControls = cardContainer.createDiv({ attr: { style: "display: flex; margin-left: auto; align-items: center;" } });
+	const rightControls = cardContainer.createDiv({ attr: { style: "display: flex; margin-left: auto; align-items: center; gap: 6px;" } });
 
-	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info', style: 'padding: 5px 20px;' } });
+	const btnTracks = rightControls.createEl("button", { cls: "storyscore-card-play-btn", attr: { 'aria-label': t('MANAGER_SHOW_TRACKS') } });
+	setIcon(btnTracks, "arrow-right");
+	btnTracks.onclick = () => {
+		void plugin.openTracksForSoundtrack(ost.id);
+	};
+
+	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info' } });
 	setIcon(btnInfo, "info");
 	btnInfo.onclick = () => {
 		new SoundtrackInfoModal(app, ost, plugin).open();

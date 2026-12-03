@@ -85,6 +85,11 @@ export const en = {
 	MANAGER_ADD_TRACK: "Add track",
 	MANAGER_ADD_LEITMOTIF: "Add leitmotif",
 	MANAGER_EMPTY_FILTER: "It seems there are no tracks in this filter!",
+	MANAGER_SEARCH: "Search...",
+	MANAGER_NO_RESULTS: "No results match your search.",
+	MANAGER_SHOW_TRACKS: "Show soundtrack tracks",
+	OST_INFO_TRACK_COUNT: "{0} tracks",
+	OST_INFO_TOTAL_DURATION: "total duration {0}",
 	PLAYER_NOTHING_PLAYING: "Nothing playing",
 	
 	// Track Card
@@ -231,6 +236,9 @@ export const en = {
 	INFO_STATUS: "TRACK STATUS",
 	INFO_DIEGESIS: "DIEGESIS",
 	INFO_LEITMOTIFS: "LEITMOTIFS",
+	INFO_VIEW_SOUNDTRACK: "View soundtrack",
+	LM_INFO_TRACKS: "Tracks using this leitmotif",
+	LM_NO_TRACKS: "No tracks use this leitmotif.",
 	INFO_EDIT: "EDIT",
 	INFO_DELETE: "DELETE",
 	

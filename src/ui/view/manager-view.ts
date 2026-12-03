@@ -7,7 +7,6 @@ import { renderSoundtrackList } from "../lists/soundtrack-list";
 import { renderLeitmotifList } from "../lists/leitmotif-list";
 import { t } from "../../localization";
 import type StoryScorePlugin from '../../main';
-import { AudioPlayer } from "../player/audio-player";
 import type { CardAudioContext } from "../player/audio-player";
 import { PlayerBar } from "../player/player-bar";
 
@@ -18,7 +17,6 @@ export class StoryScoreView extends ItemView {
 	currentTab: 'soundtracks' | 'tracks' | 'leitmotifs' = 'tracks';
 	plugin: StoryScorePlugin;
 
-	private readonly player = new AudioPlayer();
 	private playerBar: PlayerBar | null = null;
 	private cardDisposers: Array<() => void> = [];
 
@@ -36,7 +34,7 @@ export class StoryScoreView extends ItemView {
 	getIcon(): string { return "music"; }
 
 	async onOpen() {
-		this.playerBar = new PlayerBar(this.player);
+		this.playerBar = new PlayerBar(this.plugin.player);
 		await this.renderView();
 
 		this.registerEvent(this.app.metadataCache.on('changed', this.debouncedRender));
@@ -66,7 +64,7 @@ export class StoryScoreView extends ItemView {
 		const listContainer = container.createDiv({ cls: 'storyscore-list-wrapper' });
 		const refresh = () => { void this.renderView(); };
 		const audioContext: CardAudioContext = {
-			player: this.player,
+			player: this.plugin.player,
 			registerDispose: (dispose) => { this.cardDisposers.push(dispose); },
 		};
 
@@ -127,7 +125,7 @@ export class StoryScoreView extends ItemView {
 
 	async onClose() {
 		this.disposeCardSubscriptions();
-		this.player.stop();
+		this.plugin.player.stop();
 		this.playerBar?.destroy();
 		this.playerBar = null;
 	}

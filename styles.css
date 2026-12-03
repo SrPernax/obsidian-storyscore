@@ -108,7 +108,7 @@
 
 /* Track Card */
 .storyscore-track-card { border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 16px; display: flex; align-items: center; gap: 15px; background-color: var(--background-secondary); width: 100%; }
-.storyscore-track-cover { width: 75px; height: 75px; background-color: var(--interactive-accent); border-radius: 4px; flex-shrink: 0; background-size: cover; background-position: center; }
+.storyscore-track-cover { width: 50px; height: 50px; background-color: var(--interactive-accent); border-radius: 4px; flex-shrink: 0; background-size: cover; background-position: center; }
 .storyscore-track-info { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
 .storyscore-track-desc { font-size: 0.85em; opacity: 0.8; }
 .storyscore-track-subtitle { font-size: 0.8em; opacity: 0.7; }
@@ -162,10 +162,25 @@
 }
 
 .storyscore-icon-btn {
-	padding: 4px 8px;
+	width: 34px;
+	height: 34px;
+	padding: 0;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	border-radius: 50%;
+	background-color: var(--background-modifier-border);
+	color: var(--text-normal);
+	border: none;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.storyscore-icon-btn:hover {
+	background-color: var(--interactive-accent-hover);
+	color: var(--text-on-accent);
+	transform: scale(1.05);
 }
 
 .storyscore-icon-btn svg {
@@ -305,7 +320,7 @@
 }
 
 /* Track Info Modal */
-.storyscore-track-info-modal .modal {
+.modal.storyscore-track-info-modal {
 	width: 800px;
 	max-width: 90vw;
 	padding: 24px;
@@ -313,7 +328,7 @@
 
 .storyscore-info-header {
 	margin-top: 0;
-	margin-bottom: 20px;
+	margin-bottom: 8px;
 	text-transform: uppercase;
 }
 
@@ -329,8 +344,8 @@
 }
 
 .storyscore-info-cover {
-	width: 180px;
-	height: 180px;
+	width: 160px;
+	height: 160px;
 	border-radius: 8px;
 	background-color: var(--interactive-accent);
 	background-size: cover;
@@ -352,7 +367,7 @@
 	flex-grow: 1;
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 14px;
 }
 
 .storyscore-info-row {
@@ -394,8 +409,31 @@
 	font-weight: bold;
 }
 
+.storyscore-info-action-btn {
+	font-size: 0.85em;
+	padding: 6px 12px;
+	justify-content: center;
+	white-space: nowrap;
+}
+
+.storyscore-info-id {
+	margin-top: 6px;
+	font-family: var(--font-monospace);
+	font-size: 0.75em;
+	color: var(--text-muted);
+	text-align: center;
+}
+
+.storyscore-info-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+
 .storyscore-info-separator {
-	margin: 20px 0;
+	margin: 14px 0;
 	border-color: var(--background-modifier-border);
 }
 
@@ -409,8 +447,8 @@
 	flex: 1;
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
-	padding: 24px;
+	gap: 16px;
+	padding: 20px;
 	border: 2px solid var(--background-modifier-border);
 	border-radius: 8px;
 }
@@ -422,7 +460,7 @@
 }
 
 .storyscore-info-panel-value {
-	margin-bottom: 8px;
+	margin-bottom: 0;
 	font-size: 1.05em;
 }
 
@@ -431,7 +469,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
-	padding: 24px;
+	padding: 20px;
 	border: 2px solid var(--background-modifier-border);
 	border-radius: 8px;
 }
@@ -451,6 +489,75 @@
 	max-height: 250px;
 	padding-right: 8px;
 }
+
+/* Leitmotif Info Modal */
+.storyscore-lm-title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.storyscore-lm-title {
+	margin: 0;
+	font-size: 1.35em;
+	font-weight: 700;
+}
+
+.storyscore-lm-description {
+	color: var(--text-muted);
+	font-style: italic;
+	line-height: 1.4;
+}
+
+.storyscore-lm-notes {
+	white-space: pre-wrap;
+	line-height: 1.5;
+}
+
+.storyscore-lm-tracks-title {
+	margin: 0 0 10px 0;
+	font-size: 1em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.storyscore-lm-track-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.storyscore-lm-track-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px 6px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+}
+
+.storyscore-lm-track-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.storyscore-card-play-btn.is-small {
+	width: 28px;
+	height: 28px;
+}
+
+.storyscore-card-play-btn.is-small svg {
+	width: 14px;
+	height: 14px;
+}
+
 /* Tabs Container: compact buttons on the right of the logo, accent underline on the active one */
 .storyscore-tabs-container {
     display: flex;

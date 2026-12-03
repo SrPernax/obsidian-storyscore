@@ -109,7 +109,7 @@ export function renderLeitmotifCard(container: HTMLElement, lm: LeitmotifResult,
 		}
 	}
 
-	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info', style: 'padding: 5px 20px;' } });
+	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info' } });
 	setIcon(btnInfo, "info");
 	btnInfo.onclick = () => {
 		new LeitmotifInfoModal(app, lm, plugin).open();

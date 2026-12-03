@@ -128,7 +128,7 @@ export function renderTrackCard(container: HTMLElement, track: TrackResult, ost:
 		}
 	}
 
-	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info', style: 'padding: 5px 20px;' } });
+	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info' } });
 	setIcon(btnInfo, "info");
 	btnInfo.onclick = () => {
 		new TrackInfoModal(app, track, ost, plugin).open();
