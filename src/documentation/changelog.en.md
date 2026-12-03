@@ -1,3 +1,12 @@
+### What's new in StoryScore v1.1.1!
+
+- New Manager interface, with a persistent audio player bar.
+- Redesigned modals and information views for Tracks, Soundtracks, and Leitmotifs.
+- General bug fixes.
+- Internal code refactoring.
+
+---
+
 ### What's new in StoryScore v1.1.0!
 
 - New Track Information Modal. Everything is managed from the info panel of each card.
