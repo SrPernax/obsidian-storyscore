@@ -21,7 +21,6 @@ export const en = {
 	// Settings Tabs & Help
 	SETTINGS_TAB_NEWS: "News",
 	SETTINGS_TAB_HELP: "Help",
-	SETTINGS_TAB_DESIGN: "Design",
 	
 	SETTINGS_NEWS_TITLE: "What's new in StoryScore v1.1.0!",
 	SETTINGS_NEWS_1: "New Track Information Modal. Everything is managed from the info panel of each card.",

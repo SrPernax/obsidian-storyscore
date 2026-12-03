@@ -21,7 +21,6 @@ export const es = {
 	// Settings Tabs & Help
 	SETTINGS_TAB_NEWS: "Novedades",
 	SETTINGS_TAB_FOLDERS: "Carpetas",
-	SETTINGS_TAB_DESIGN: "Diseño",
 	SETTINGS_TAB_HELP: "Ayuda",
 
 	SETTINGS_NEWS_TITLE: "¡Novedades en StoryScore v1.1.0!",

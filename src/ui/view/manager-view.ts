@@ -50,14 +50,9 @@ export class StoryScoreView extends ItemView {
 		const container = this.contentEl;
 		container.empty();
 
-		const settings = this.plugin.settings;
-		const baseFolder = settings.baseFolder || 'StoryScore';
 		const isDarkTheme = document.body.classList.contains('theme-dark');
 
 		container.addClass('storyscore-manager-container');
-		if (isDarkTheme) {
-			container.addClass('storyscore-theme-dark');
-		}
 
 		this.renderHeader(container, isDarkTheme);
 
