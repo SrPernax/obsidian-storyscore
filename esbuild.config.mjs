@@ -56,7 +56,8 @@ const context = await esbuild.context({
 	minify: prod,
 	plugins: [copyCssPlugin],
 	loader: {
-		'.svg': 'base64'
+		'.svg': 'base64',
+		'.md': 'text'
 	}
 });
 

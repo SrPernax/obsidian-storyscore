@@ -1,10 +1,20 @@
 import { en } from './en';
 import { es } from './es';
+import changelogEn from '../documentation/changelog.en.md';
+import changelogEs from '../documentation/changelog.es.md';
 
 import { moment } from 'obsidian';
 
+export function getLocale(): string {
+    return moment.locale() || 'en';
+}
+
+export function getChangelog(): string {
+    return getLocale() === 'es' ? changelogEs : changelogEn;
+}
+
 export function t(key: keyof typeof en, ...args: string[]): string {
-    const locale = moment.locale() || 'en';
+    const locale = getLocale();
 
     let translation = key as string;
 

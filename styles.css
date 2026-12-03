@@ -112,11 +112,7 @@
 .storyscore-track-info { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
 .storyscore-track-desc { font-size: 0.85em; opacity: 0.8; }
 .storyscore-track-subtitle { font-size: 0.8em; opacity: 0.7; }
-.storyscore-track-id { font-size: 0.75em; opacity: 0.6; }
-.storyscore-track-controls { display: flex; flex-direction: column; gap: 8px; flex-basis: 300px; flex-shrink: 0; }
 .storyscore-track-audio { width: 100%; }
-.storyscore-track-buttons { display: flex; gap: 8px; width: 100%; }
-.storyscore-track-btn { flex: 1; }
 .storyscore-modal-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
 
 /* Settings */
@@ -132,14 +128,15 @@
 .storyscore-settings-footer { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.85em; text-align: center; }
 .storyscore-settings-author-btn { padding: 4px 12px; height: auto; background-color: transparent; border: 1px solid var(--background-modifier-border); cursor: pointer; }
 .storyscore-settings-content { flex: 1; display: flex; flex-direction: column; }
+.storyscore-changelog-box { padding: 12px 16px; background-color: var(--background-secondary); border-radius: 8px; margin-bottom: 16px; }
+.storyscore-changelog-box h3 { margin-top: 0; }
+.storyscore-changelog-box ul { margin-bottom: 0; }
 .storyscore-help-guide { margin-bottom: 10px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); padding: 12px; background-color: var(--background-secondary); }
 .storyscore-help-guide-summary { cursor: pointer; font-weight: var(--font-semibold); }
 .storyscore-help-guide-content { margin-top: 12px; color: var(--text-muted); }
-.storyscore-help-header { margin-top: 15px; }
 .storyscore-help-icon { margin-right: 8px; color: var(--text-accent); }
 .storyscore-setting-name { display: flex; align-items: center; }
 
-.storyscore-settings-spacer { height: 20px; }
 .storyscore-track-info-title { margin: 0; }
 .storyscore-track-link-icon { cursor: pointer; }
 .storyscore-section-header { color: var(--text-muted); margin-bottom: 10px; }

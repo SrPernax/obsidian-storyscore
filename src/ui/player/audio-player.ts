@@ -1,29 +1,6 @@
-export interface NowPlaying {
-	src: string;
-	title: string;
-	subtitle?: string;
-	coverUrl?: string;
-	color?: string;
-	path?: string;
-}
-
-export interface PlayerState {
-	nowPlaying: NowPlaying | null;
-	playing: boolean;
-	currentTime: number;
-	duration: number;
-}
+import type { NowPlaying, PlayerState } from '../../interfaces';
 
 export type PlayerListener = (state: PlayerState) => void;
-
-/**
- * Context handed to manager cards so they can drive the shared player
- * instead of rendering their own <audio controls> element.
- */
-export interface CardAudioContext {
-	player: AudioPlayer;
-	registerDispose: (dispose: () => void) => void;
-}
 
 /**
  * Single audio instance shared by the whole manager view, so playback

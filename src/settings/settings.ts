@@ -1,6 +1,4 @@
-export interface StoryScoreSettings {
-	baseFolder: string;
-}
+import type { StoryScoreSettings } from '../interfaces';
 
 export const DEFAULT_SETTINGS: StoryScoreSettings = {
 	baseFolder: 'StoryScore',

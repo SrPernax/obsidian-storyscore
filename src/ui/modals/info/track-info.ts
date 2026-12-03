@@ -11,7 +11,7 @@ import { LeitmotifTagButton } from '../../components/leitmotif-tag';
 import { NewTrackModal } from '../creators/add-track';
 import { InformationControl } from '../../components/information-control';
 import { SoundtrackInfoModal } from './soundtrack-info';
-import type { PlayerState } from '../../player/audio-player';
+import type { PlayerState } from '../../../interfaces';
 
 export class TrackInfoModal extends Modal {
 	track: TrackResult;

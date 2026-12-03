@@ -2,7 +2,8 @@ import { setIcon } from 'obsidian';
 
 import NsLogo from '../../../assets/plugin/ns-logo.svg';
 import { t } from '../../localization';
-import { AudioPlayer, PlayerState } from './audio-player';
+import type { PlayerState } from '../../interfaces';
+import { AudioPlayer } from './audio-player';
 
 function formatTime(seconds: number): string {
 	if (!Number.isFinite(seconds) || seconds < 0) return '0:00';

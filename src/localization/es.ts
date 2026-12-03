@@ -21,28 +21,7 @@ export const es = {
 	// Settings Tabs & Help
 	SETTINGS_TAB_NEWS: "Novedades",
 	SETTINGS_TAB_FOLDERS: "Carpetas",
-	SETTINGS_TAB_DESIGN: "Diseño",
 	SETTINGS_TAB_HELP: "Ayuda",
-
-	SETTINGS_NEWS_TITLE: "¡Novedades en StoryScore v1.1.0!",
-	SETTINGS_NEWS_1: "Nuevo Modal de Información de Pista. Todo se gestiona desde el panel de información de cada tarjeta.",
-	SETTINGS_NEWS_2: "Ahora hay tarjetas de Leitmotifs y Soundtracks.",
-	SETTINGS_NEWS_3: "En el Manager ahora puedes navegar en los tres tipos de elementos, cada uno con su panel de información y con la capacidad de editarlo sin entrar al archivo .md.",
-	SETTINGS_NEWS_4: "Pestaña de Novedades añadida a los ajustes.",
-	SETTINGS_NEWS_5: "Los botones de filtros en el Manager ahora se pueden deslizar horizontalmente, evitando desarmar la pantalla en celulares.",
-	SETTINGS_NEWS_6: "Solucionado un error crítico (presente desde v1.0.0) que impedía guardar o actualizar la letra de una pista desde el editor.",
-
-	SETTINGS_NEWS_OLD_1_0_1_TITLE: "Novedades en StoryScore v1.0.1",
-	SETTINGS_NEWS_OLD_1_0_1_1: "Los iconos y logos principales ahora utilizan renderizado directo Base64 para garantizar la compatibilidad de imagen al 100% en todas las versiones de Obsidian.",
-	SETTINGS_NEWS_OLD_1_0_1_2: "Solucionado el problema con los estilos de las portadas.",
-
-	SETTINGS_NEWS_OLD_1_0_0_TITLE: "Lanzamiento Inicial: StoryScore v1.0.0",
-	SETTINGS_NEWS_OLD_1_0_0_1: "Manager Principal: Una vista unificada para ver, reproducir y filtrar todos tus soundtracks y pistas.",
-	SETTINGS_NEWS_OLD_1_0_0_2: "Tarjetas de Tracks: Reproductor de audio integrado con visualización rápida de metadatos.",
-	SETTINGS_NEWS_OLD_1_0_0_3: "Creación de Soundtracks: Define álbumes o proyectos musicales generales.",
-	SETTINGS_NEWS_OLD_1_0_0_4: "Gestión de Tracks: Añade pistas con atributos personalizables como estado, tipo, letra y selección de archivos de audio locales.",
-	SETTINGS_NEWS_OLD_1_0_0_5: "Sistema de Leitmotifs: Registra y conecta motivos musicales a personajes, objetos o lugares, detallando anotaciones musicales.",
-	SETTINGS_NEWS_OLD_1_0_0_6: "Codeblocks Interactivos: Inserta tarjetas de tracks directamente en cualquier nota usando un bloque de código \"storyscore\".",
 
 	HELP_GUIDES: "Guías",
 	HELP_GUIDE1_TITLE: "Estructura de archivos del plugin",
@@ -85,8 +64,6 @@ export const es = {
 	MANAGER_ADD_TRACK: "Añadir track",
 	MANAGER_ADD_LEITMOTIF: "Añadir leitmotif",
 	MANAGER_EMPTY_FILTER: "¡Parece que no hay pistas en este filtro!",
-	MANAGER_SEARCH: "Buscar...",
-	MANAGER_NO_RESULTS: "No hay resultados para tu búsqueda.",
 	MANAGER_SHOW_TRACKS: "Ver tracks del soundtrack",
 	OST_INFO_TRACK_COUNT: "{0} canciones",
 	OST_INFO_TOTAL_DURATION: "duración total {0}",

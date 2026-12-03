@@ -1,13 +1,9 @@
 import { App, Editor, FuzzySuggestModal } from 'obsidian';
 import { formatCodeBlock } from '../../../core/parsing/codeblock-parser';
 import { getSoundtracks } from '../../../core/repository/soundtrack-queries';
+import type { SoundtrackItem } from '../../../interfaces';
 import { t } from '../../../localization';
 import type StoryScorePlugin from '../../../main';
-
-export interface SoundtrackItem {
-	id: string;
-	name: string;
-}
 
 export class SoundtrackInsertModal extends FuzzySuggestModal<SoundtrackItem> {
 	editor: Editor;
