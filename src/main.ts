@@ -9,11 +9,13 @@ import { LeitmotifInsertModal } from './ui/modals/insert/insert-leitmotif';
 import { SoundtrackInsertModal } from './ui/modals/insert/insert-soundtrack';
 import { TrackInsertModal } from './ui/modals/insert/insert-track';
 import { StoryScoreView, VIEW_TYPE_STORYSCORE } from './ui/view/manager-view';
+import { AudioPlayer } from './ui/player/audio-player';
 import { t } from './localization';
 
 export default class StoryScorePlugin extends Plugin {
 	settings!: StoryScoreSettings;
 	storage!: ObsidianStorageAdapter;
+	readonly player = new AudioPlayer();
 
 	async onload() {
 		this.storage = new ObsidianStorageAdapter(this.app);
@@ -117,7 +119,30 @@ export default class StoryScorePlugin extends Plugin {
 		void workspace.revealLeaf(leaf);
 	}
 
-	onunload() {}
+	/**
+	 * Opens the manager in the Tracks section, filtered by the given soundtrack.
+	 */
+	async openTracksForSoundtrack(albumId: string) {
+		const { workspace } = this.app;
+		let leaf = workspace.getLeavesOfType(VIEW_TYPE_STORYSCORE)[0];
+
+		if (!leaf) {
+			leaf = workspace.getLeaf('tab')!;
+			await leaf.setViewState({ type: VIEW_TYPE_STORYSCORE, active: true });
+		}
+
+		if (leaf.view instanceof StoryScoreView) {
+			leaf.view.currentTab = 'tracks';
+			leaf.view.currentAlbumFilter = albumId;
+			await leaf.view.renderView();
+		}
+
+		void workspace.revealLeaf(leaf);
+	}
+
+	onunload() {
+		this.player.stop();
+	}
 
 	async loadSettings() {
 		this.settings = Object.assign(

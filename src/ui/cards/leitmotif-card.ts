@@ -4,8 +4,9 @@ import { LeitmotifResult } from '../../core/models/leitmotif-result';
 import { LeitmotifInfoModal } from '../../ui/modals/info/leitmotif-info';
 import type StoryScorePlugin from '../../main';
 import { stripWikiLink, parseWikiLink } from '../../core/parsing/wiki-link';
+import type { CardAudioContext, PlayerState } from '../player/audio-player';
 
-export function renderLeitmotifCard(container: HTMLElement, lm: LeitmotifResult, app: App, plugin: StoryScorePlugin) {
+export function renderLeitmotifCard(container: HTMLElement, lm: LeitmotifResult, app: App, plugin: StoryScorePlugin, audioContext?: CardAudioContext) {
 	container.empty();
 
 	const cardContainer = container.createDiv({ cls: "resonance-inline-player storyscore-track-card storyscore-leitmotif-card" });
@@ -63,21 +64,52 @@ export function renderLeitmotifCard(container: HTMLElement, lm: LeitmotifResult,
 		});
 	}
 
+	let audioUrl: string | undefined;
 	if (lm.audio) {
-		const audioElement = infoDiv.createEl("audio", { cls: "storyscore-track-audio", attr: { style: "width: 100%; margin-top: 10px;" } });
-		audioElement.setAttribute("controls", "true");
-
 		const audioPath = stripWikiLink(lm.audio);
 
 		const audioFile = app.metadataCache.getFirstLinkpathDest(audioPath, "");
 		if (audioFile) {
-			audioElement.src = app.vault.getResourcePath(audioFile);
+			audioUrl = app.vault.getResourcePath(audioFile);
 		}
 	}
 
-	const rightControls = cardContainer.createDiv({ attr: { style: "display: flex; margin-left: auto; align-items: center;" } });
+	if (!audioContext) {
+		const audioElement = infoDiv.createEl("audio", { cls: "storyscore-track-audio", attr: { style: "width: 100%; margin-top: 10px;" } });
+		audioElement.setAttribute("controls", "true");
+		if (audioUrl) audioElement.src = audioUrl;
+	}
 
-	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info', style: 'padding: 5px 20px;' } });
+	const rightControls = cardContainer.createDiv({ attr: { style: "display: flex; margin-left: auto; align-items: center; gap: 6px;" } });
+
+	if (audioContext) {
+		const playBtn = rightControls.createEl("button", { cls: "storyscore-card-play-btn", attr: { 'aria-label': 'Play' } });
+
+		if (audioUrl) {
+			const src = audioUrl;
+			const updateIcon = (state: PlayerState) => {
+				const playing = state.nowPlaying?.src === src && state.playing;
+				setIcon(playBtn, playing ? "pause" : "play");
+				playBtn.toggleClass("is-playing", playing);
+			};
+			audioContext.registerDispose(audioContext.player.subscribe(updateIcon));
+
+			playBtn.onclick = () => {
+				audioContext.player.toggle({
+					src,
+					title: lm.title,
+					subtitle: lm.motifType ?? lm.entityType,
+					color: lm.color,
+					path: lm.path,
+				});
+			};
+		} else {
+			playBtn.disabled = true;
+			playBtn.addClass("is-disabled");
+		}
+	}
+
+	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info' } });
 	setIcon(btnInfo, "info");
 	btnInfo.onclick = () => {
 		new LeitmotifInfoModal(app, lm, plugin).open();

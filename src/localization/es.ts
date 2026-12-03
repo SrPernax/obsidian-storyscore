@@ -17,8 +17,6 @@ export const es = {
 	SETTINGS_BASE_FOLDER_NAME: "Carpeta Raíz",
 	SETTINGS_BASE_FOLDER_DESC: "La carpeta de tu bóveda donde se alojarán los archivos del plugin. Por defecto se creará en la raíz como 'StoryScore'.",
 	SETTINGS_BASE_FOLDER_PLACEHOLDER: "Ej: Recursos/Música",
-	SETTINGS_COMPACT_MODE: "Logo simple",
-	SETTINGS_COMPACT_MODE_DESC: "Oculta la partitura musical y reduce el tamaño del logo y del título, alineándolos a la izquierda en la vista del Manager.",
 
 	// Settings Tabs & Help
 	SETTINGS_TAB_NEWS: "Novedades",
@@ -82,11 +80,17 @@ export const es = {
 	// Manager View
 	MANAGER_TITLE: "StoryScore",
 	MANAGER_ALL_TRACKS: "Todos los tracks",
-	MANAGER_ADD_SOUNDTRACK: "➕ Añadir Soundtrack",
-	MANAGER_REFRESH_ALL: "🔄 Refrescar Todo",
-	MANAGER_ADD_TRACK: "➕ Añadir Track",
-	MANAGER_ADD_LEITMOTIF: "➕ Añadir Leitmotif",
+	MANAGER_ADD_SOUNDTRACK: "Añadir soundtrack",
+	MANAGER_REFRESH: "Refrescar",
+	MANAGER_ADD_TRACK: "Añadir track",
+	MANAGER_ADD_LEITMOTIF: "Añadir leitmotif",
 	MANAGER_EMPTY_FILTER: "¡Parece que no hay pistas en este filtro!",
+	MANAGER_SEARCH: "Buscar...",
+	MANAGER_NO_RESULTS: "No hay resultados para tu búsqueda.",
+	MANAGER_SHOW_TRACKS: "Ver tracks del soundtrack",
+	OST_INFO_TRACK_COUNT: "{0} canciones",
+	OST_INFO_TOTAL_DURATION: "duración total {0}",
+	PLAYER_NOTHING_PLAYING: "Nada en reproducción",
 	
 	// Track Card
 	CARD_NO_ALBUM: "Sin álbum",
@@ -232,6 +236,9 @@ export const es = {
 	INFO_STATUS: "ESTADO DE LA PISTA",
 	INFO_DIEGESIS: "DIÉGESIS",
 	INFO_LEITMOTIFS: "LEITMOTIFS",
+	INFO_VIEW_SOUNDTRACK: "Ver soundtrack",
+	LM_INFO_TRACKS: "Tracks que usan este leitmotif",
+	LM_NO_TRACKS: "Ningún track usa este leitmotif.",
 	INFO_EDIT: "EDITAR",
 	INFO_DELETE: "ELIMINAR",
 	

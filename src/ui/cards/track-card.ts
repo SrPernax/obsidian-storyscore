@@ -9,22 +9,24 @@ import { stripWikiLink, parseWikiLink } from '../../core/parsing/wiki-link';
 
 import NsLogo from '../../../assets/plugin/ns-logo.svg';
 import { TrackInfoModal } from '../modals/info/track-info';
+import type { CardAudioContext, PlayerState } from '../player/audio-player';
 
-export function renderTrackCard(container: HTMLElement, track: TrackResult, ost: SoundtrackResult | undefined, app: App, plugin: StoryScorePlugin) {
+export function renderTrackCard(container: HTMLElement, track: TrackResult, ost: SoundtrackResult | undefined, app: App, plugin: StoryScorePlugin, audioContext?: CardAudioContext) {
 	container.empty();
 
 	const playerContainer = container.createDiv({ cls: "resonance-inline-player storyscore-track-card" });
 
 	const cover = playerContainer.createDiv({ cls: "storyscore-track-cover" });
 
+	let coverUrl: string | undefined;
 	let hasCover = false;
 	if (ost && ost.cover) {
 		const coverPath = stripWikiLink(ost.cover);
 
 		const imageFile = app.metadataCache.getFirstLinkpathDest(coverPath, "");
 		if (imageFile) {
-			const imageUrl = app.vault.getResourcePath(imageFile);
-			cover.style.backgroundImage = `url("${imageUrl}")`;
+			coverUrl = app.vault.getResourcePath(imageFile);
+			cover.style.backgroundImage = `url("${coverUrl}")`;
 			cover.addClass("storyscore-track-cover-transparent");
 			hasCover = true;
 		}
@@ -81,20 +83,52 @@ export function renderTrackCard(container: HTMLElement, track: TrackResult, ost:
 
 	infoDiv.createSpan({ text: subtitleText, cls: "storyscore-track-subtitle" });
 
-	const audioElement = infoDiv.createEl("audio", { cls: "storyscore-track-audio", attr: { style: "width: 100%; margin-top: 10px;" } });
-	audioElement.setAttribute("controls", "true");
-
+	let audioUrl: string | undefined;
 	if (track.audio) {
 		const audioPath = stripWikiLink(track.audio);
 
 		const audioFile = app.metadataCache.getFirstLinkpathDest(audioPath, "");
 		if (audioFile) {
-			audioElement.src = app.vault.getResourcePath(audioFile);
+			audioUrl = app.vault.getResourcePath(audioFile);
 		}
 	}
 
-	const rightControls = playerContainer.createDiv({ attr: { style: "display: flex; margin-left: auto; align-items: center;" } });
-	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info', style: 'padding: 5px 20px;' } });
+	if (!audioContext) {
+		const audioElement = infoDiv.createEl("audio", { cls: "storyscore-track-audio", attr: { style: "width: 100%; margin-top: 10px;" } });
+		audioElement.setAttribute("controls", "true");
+		if (audioUrl) audioElement.src = audioUrl;
+	}
+
+	const rightControls = playerContainer.createDiv({ attr: { style: "display: flex; margin-left: auto; align-items: center; gap: 6px;" } });
+
+	if (audioContext) {
+		const playBtn = rightControls.createEl("button", { cls: "storyscore-card-play-btn", attr: { 'aria-label': 'Play' } });
+
+		if (audioUrl) {
+			const src = audioUrl;
+			const updateIcon = (state: PlayerState) => {
+				const playing = state.nowPlaying?.src === src && state.playing;
+				setIcon(playBtn, playing ? "pause" : "play");
+				playBtn.toggleClass("is-playing", playing);
+			};
+			audioContext.registerDispose(audioContext.player.subscribe(updateIcon));
+
+			playBtn.onclick = () => {
+				audioContext.player.toggle({
+					src,
+					title: track.title,
+					subtitle: ost?.title,
+					coverUrl,
+					path: track.path,
+				});
+			};
+		} else {
+			playBtn.disabled = true;
+			playBtn.addClass("is-disabled");
+		}
+	}
+
+	const btnInfo = rightControls.createEl("button", { cls: "storyscore-icon-btn", attr: { 'aria-label': 'Info' } });
 	setIcon(btnInfo, "info");
 	btnInfo.onclick = () => {
 		new TrackInfoModal(app, track, ost, plugin).open();
