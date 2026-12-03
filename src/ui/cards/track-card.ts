@@ -9,7 +9,7 @@ import { stripWikiLink, parseWikiLink } from '../../core/parsing/wiki-link';
 
 import NsLogo from '../../../assets/plugin/ns-logo.svg';
 import { TrackInfoModal } from '../modals/info/track-info';
-import type { CardAudioContext, PlayerState } from '../player/audio-player';
+import type { CardAudioContext, PlayerState } from '../../interfaces';
 
 export function renderTrackCard(container: HTMLElement, track: TrackResult, ost: SoundtrackResult | undefined, app: App, plugin: StoryScorePlugin, audioContext?: CardAudioContext) {
 	container.empty();

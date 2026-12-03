@@ -1,15 +1,5 @@
+import type { SectionActions, SectionSearchCard } from '../../interfaces';
 import { t } from '../../localization';
-
-export interface SectionActions {
-	addLabel: string;
-	onAdd: () => void;
-	onRefresh: () => void;
-}
-
-export interface SectionSearchCard {
-	el: HTMLElement;
-	searchText: string;
-}
 
 /**
  * Appends the add and refresh buttons of a single manager section.

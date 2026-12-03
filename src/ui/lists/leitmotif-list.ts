@@ -3,10 +3,9 @@ import type StoryScorePlugin from '../../main';
 import { getLeitmotifs } from '../../core/repository/leitmotif-queries';
 import { renderLeitmotifCard } from '../cards/leitmotif-card';
 import { appendSectionActions, createSectionSearch, setupSectionSearch } from '../components/section-toolbar';
-import type { SectionSearchCard } from '../components/section-toolbar';
+import type { CardAudioContext, SectionSearchCard } from '../../interfaces';
 import { NewLeitmotifModal } from '../modals/creators/add-leitmotif';
 import { t } from '../../localization';
-import type { CardAudioContext } from '../player/audio-player';
 
 export function renderLeitmotifList(
 	container: HTMLElement,

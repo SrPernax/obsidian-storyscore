@@ -9,7 +9,7 @@ import { stripWikiLink } from '../../../core/parsing/wiki-link';
 import { getAllTracks } from '../../../core/repository/track-queries';
 import { getSoundtrackById } from '../../../core/repository/soundtrack-queries';
 import { TrackInfoModal } from './track-info';
-import type { PlayerState } from '../../player/audio-player';
+import type { PlayerState } from '../../../interfaces';
 
 export class LeitmotifInfoModal extends Modal {
 	lm: LeitmotifResult;

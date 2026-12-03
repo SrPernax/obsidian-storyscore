@@ -7,7 +7,7 @@ import { renderSoundtrackList } from "../lists/soundtrack-list";
 import { renderLeitmotifList } from "../lists/leitmotif-list";
 import { t } from "../../localization";
 import type StoryScorePlugin from '../../main';
-import type { CardAudioContext } from "../player/audio-player";
+import type { CardAudioContext } from "../../interfaces";
 import { PlayerBar } from "../player/player-bar";
 
 export const VIEW_TYPE_STORYSCORE = "storyscore-view";

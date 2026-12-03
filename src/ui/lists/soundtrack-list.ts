@@ -3,7 +3,7 @@ import type StoryScorePlugin from '../../main';
 import { getSoundtracks } from '../../core/repository/soundtrack-queries';
 import { renderSoundtrackCard } from '../cards/soundtrack-card';
 import { appendSectionActions, createSectionSearch, setupSectionSearch } from '../components/section-toolbar';
-import type { SectionSearchCard } from '../components/section-toolbar';
+import type { SectionSearchCard } from '../../interfaces';
 import { NewSoundtrackModal } from '../modals/creators/add-soundtrack';
 import { t } from '../../localization';
 

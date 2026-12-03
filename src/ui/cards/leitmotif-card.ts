@@ -4,7 +4,7 @@ import { LeitmotifResult } from '../../core/models/leitmotif-result';
 import { LeitmotifInfoModal } from '../../ui/modals/info/leitmotif-info';
 import type StoryScorePlugin from '../../main';
 import { stripWikiLink, parseWikiLink } from '../../core/parsing/wiki-link';
-import type { CardAudioContext, PlayerState } from '../player/audio-player';
+import type { CardAudioContext, PlayerState } from '../../interfaces';
 
 export function renderLeitmotifCard(container: HTMLElement, lm: LeitmotifResult, app: App, plugin: StoryScorePlugin, audioContext?: CardAudioContext) {
 	container.empty();

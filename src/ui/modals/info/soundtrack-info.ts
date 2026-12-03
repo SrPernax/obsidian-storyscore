@@ -10,7 +10,7 @@ import { stripWikiLink } from '../../../core/parsing/wiki-link';
 import NsLogo from '../../../../assets/plugin/ns-logo.svg';
 import { renderTrackCard } from '../../cards/track-card';
 import { AudioPlayer } from '../../player/audio-player';
-import type { CardAudioContext } from '../../player/audio-player';
+import type { CardAudioContext } from '../../../interfaces';
 
 function formatDuration(totalSeconds: number): string {
 	const total = Math.max(0, Math.round(totalSeconds));

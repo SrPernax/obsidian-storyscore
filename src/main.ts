@@ -1,6 +1,7 @@
 import { Plugin, WorkspaceLeaf } from 'obsidian';
 import { ObsidianStorageAdapter } from './adapters/obsidian-storage';
-import { DEFAULT_SETTINGS, StoryScoreSettings, StoryScoreSettingTab } from './settings';
+import type { StoryScoreSettings } from './interfaces';
+import { DEFAULT_SETTINGS, StoryScoreSettingTab } from './settings';
 import { registerStoryScoreCodeBlock } from './ui/codeblock-processor';
 import { registerCommands } from './ui/commands';
 import { registerRibbons } from './ui/ribbons';

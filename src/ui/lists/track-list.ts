@@ -4,11 +4,10 @@ import { getSoundtracks } from '../../core/repository/soundtrack-queries';
 import { getAllTracks } from '../../core/repository/track-queries';
 import { renderTrackCard } from '../cards/track-card';
 import { appendSectionActions, createSectionSearch, setupSectionSearch } from '../components/section-toolbar';
-import type { SectionSearchCard } from '../components/section-toolbar';
+import type { CardAudioContext, SectionSearchCard } from '../../interfaces';
 import { NewTrackModal } from '../modals/creators/add-track';
 import { t } from '../../localization';
 import { stripWikiLink } from '../../core/parsing/wiki-link';
-import type { CardAudioContext } from '../player/audio-player';
 
 export function renderTrackList(
 	container: HTMLElement,

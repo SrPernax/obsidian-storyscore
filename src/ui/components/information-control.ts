@@ -1,20 +1,8 @@
-import { App, Notice } from "obsidian";
+import { Notice } from "obsidian";
 import { openNoteByPath } from "../../adapters/obsidian-storage";
+import type { InformationControlProps } from "../../interfaces";
 import { t } from "../../localization";
 import { ConfirmDeleteModal } from "./confirm-delete";
-import type StoryScorePlugin from "../../main";
-
-export interface InformationControlProps {
-	app: App;
-	plugin: StoryScorePlugin;
-	containerEl: HTMLElement;
-	filePath: string;
-	id: string;
-	title: string;
-	onEdit: () => void;
-	onCloseModal: () => void;
-	onDelete?: () => void;
-}
 
 export class InformationControl {
 	constructor(props: InformationControlProps) {

@@ -1,13 +1,9 @@
 import { App, Editor, FuzzySuggestModal } from 'obsidian';
 import { formatCodeBlock } from '../../../core/parsing/codeblock-parser';
 import { getLeitmotifs } from '../../../core/repository/leitmotif-queries';
+import type { LeitmotifItem } from '../../../interfaces';
 import { t } from '../../../localization';
 import type StoryScorePlugin from '../../../main';
-
-export interface LeitmotifItem {
-	id: string;
-	name: string;
-}
 
 export class LeitmotifInsertModal extends FuzzySuggestModal<LeitmotifItem> {
 	editor: Editor;
