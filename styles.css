@@ -128,6 +128,9 @@
 .storyscore-settings-footer { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.85em; text-align: center; }
 .storyscore-settings-author-btn { padding: 4px 12px; height: auto; background-color: transparent; border: 1px solid var(--background-modifier-border); cursor: pointer; }
 .storyscore-settings-content { flex: 1; display: flex; flex-direction: column; }
+.storyscore-changelog-box { padding: 12px 16px; background-color: var(--background-secondary); border-radius: 8px; margin-bottom: 16px; }
+.storyscore-changelog-box h3 { margin-top: 0; }
+.storyscore-changelog-box ul { margin-bottom: 0; }
 .storyscore-help-guide { margin-bottom: 10px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); padding: 12px; background-color: var(--background-secondary); }
 .storyscore-help-guide-summary { cursor: pointer; font-weight: var(--font-semibold); }
 .storyscore-help-guide-content { margin-top: 12px; color: var(--text-muted); }

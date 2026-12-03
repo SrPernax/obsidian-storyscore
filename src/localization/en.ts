@@ -21,27 +21,6 @@ export const en = {
 	// Settings Tabs & Help
 	SETTINGS_TAB_NEWS: "News",
 	SETTINGS_TAB_HELP: "Help",
-	
-	SETTINGS_NEWS_TITLE: "What's new in StoryScore v1.1.0!",
-	SETTINGS_NEWS_1: "New Track Information Modal. Everything is managed from the info panel of each card.",
-	SETTINGS_NEWS_2: "Now there are Leitmotif and Soundtrack cards.",
-	SETTINGS_NEWS_3: "In the Manager you can now navigate the three types of elements, each with its information panel and with the ability to edit it without entering the .md file.",
-	SETTINGS_NEWS_4: "News tab added to settings.",
-	SETTINGS_NEWS_5: "Manager filter buttons can now be scrolled horizontally, preventing screen clutter on mobile.",
-	SETTINGS_NEWS_6: "Fixed a critical bug (present since v1.0.0) that prevented saving or updating track lyrics from the editor.",
-
-	SETTINGS_NEWS_OLD_1_0_1_TITLE: "What's new in StoryScore v1.0.1",
-	SETTINGS_NEWS_OLD_1_0_1_1: "Main icons and logos now use direct Base64 rendering to ensure 100% image compatibility on all Obsidian versions.",
-	SETTINGS_NEWS_OLD_1_0_1_2: "Fixed the issue with cover styles.",
-
-	SETTINGS_NEWS_OLD_1_0_0_TITLE: "Initial Release: StoryScore v1.0.0",
-	SETTINGS_NEWS_OLD_1_0_0_1: "Main Manager: A unified view to see, play, and filter all your soundtracks and tracks.",
-	SETTINGS_NEWS_OLD_1_0_0_2: "Track Cards: Integrated audio player with quick metadata visualization.",
-	SETTINGS_NEWS_OLD_1_0_0_3: "Soundtrack Creation: Define general music albums or projects.",
-	SETTINGS_NEWS_OLD_1_0_0_4: "Track Management: Add tracks with customizable attributes like status, type, lyrics, and local audio file selection.",
-	SETTINGS_NEWS_OLD_1_0_0_5: "Leitmotif System: Record and connect musical motifs to characters, objects, or places, detailing musical annotations.",
-	SETTINGS_NEWS_OLD_1_0_0_6: "Interactive Codeblocks: Insert track cards directly into any note using a \"storyscore\" codeblock.",
-
 	SETTINGS_TAB_FOLDERS: "Folders",
 	HELP_GUIDES: "Guides",
 	HELP_GUIDE1_TITLE: "Plugin file structure",
